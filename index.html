@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Жасыл Көдерлер Ойындар</title>
+<style>
+body { font-family: Arial; text-align: center; background: #e8f5e9; }
+button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+.game { display: none; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>🌿 Жасыл Көдерлер Ойындар Платформасы</h1>
+
+<button onclick="showGame('quiz')">Экология тесті</button>
+<button onclick="showGame('clicker')">Қоқыс жинау</button>
+<button onclick="showGame('memory')">Жады ойыны</button>
+
+<div id="quiz" class="game">
+<h2>Экология тесті</h2>
+<p>Пластик қанша жылда ыдырайды?</p>
+<button onclick="alert('Дұрыс!')">500 жыл</button>
+<button onclick="alert('Қате')">5 жыл</button>
+</div>
+
+<div id="clicker" class="game">
+<h2>Қоқыс жинау ойыны</h2>
+<p>Ұпай: <span id="score">0</span></p>
+<button onclick="addScore()">Қоқыс жинау</button>
+</div>
+
+<div id="memory" class="game">
+<h2>Жады ойыны</h2>
+<p>Сандарды есте сақта:</p>
+<h3 id="numbers"></h3>
+<button onclick="generate()">Жаңа сандар</button>
+</div>
+
+<script>
+function showGame(id){
+document.querySelectorAll('.game').forEach(g=>g.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+let score = 0;
+function addScore(){
+score++;
+document.getElementById('score').textContent = score;
+}
+
+function generate(){
+let nums = [];
+for(let i=0;i<5;i++){ nums.push(Math.floor(Math.random()*10)); }
+document.getElementById('numbers').textContent = nums.join(' ');
+}
+</script>
+
+</body>
+</html>
