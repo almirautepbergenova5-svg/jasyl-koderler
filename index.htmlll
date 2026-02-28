@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Жасыл Кодерлер</title>
+
+<style>
+body{font-family:Arial;background:#e8f5e9;text-align:center;padding:20px}
+h1{color:#2e7d32}
+.menu button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+font-size:16px;
+cursor:pointer
+}
+.game{
+display:none;
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:20px
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 ЖАСЫЛ КОДЕРЛЕР ПЛАТФОРМАСЫ</h1>
+
+<div class="menu">
+<button onclick="openGame('quiz')">🧠 Эко-викторина</button>
+<button onclick="openGame('sort')">♻️ Қалдық сұрыптау</button>
+<button onclick="openGame('eco')">🌍 Эко шешім</button>
+<button onclick="openGame('energy')">⚡ Энергия үнемдеу</button>
+</div>
+
+<div id="quiz" class="game">
+<h2>Эко-викторина</h2>
+<p>Пластик қанша жылда ыдырайды?</p>
+<button onclick="alert('Дұрыс!')">450 жыл</button>
+<button onclick="alert('Қате')">10 жыл</button>
+</div>
+
+<div id="sort" class="game">
+<h2>Қалдықтарды таңда</h2>
+<button onclick="alert('Дұрыс')">Пластик бөтелке</button>
+<button onclick="alert('Қате')">Алма қабығы</button>
+</div>
+
+<div id="eco" class="game">
+<h2>Экологиялық таңдау</h2>
+<p>Сөмке таңда:</p>
+<button onclick="alert('Жақсы')">Көп рет қолданылатын</button>
+<button onclick="alert('Зиян')">Полиэтилен</button>
+</div>
+
+<div id="energy" class="game">
+<h2>Энергия үнемдеу</h2>
+<p>Бөлмеден шыққанда:</p>
+<button onclick="alert('Дұрыс')">Жарықты сөндіру</button>
+<button onclick="alert('Қате')">Қосулы қалдыру</button>
+</div>
+
+<script>
+function openGame(id){
+document.querySelectorAll('.game').forEach(g=>g.style.display='none');
+document.getElementById(id).style.display='block';
+}
+</script>
+
+</body>
+</html>
