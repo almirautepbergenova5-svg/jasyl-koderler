@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Жасыл Кодерлер — Эко Платформа</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(#e8f5e9,#c8e6c9);
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+h1{color:#2e7d32}
+
+.menu button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:12px;
+background:#2e7d32;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.game{
+display:none;
+background:white;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card{
+display:inline-block;
+padding:15px;
+margin:8px;
+background:#f1f8e9;
+border-radius:12px;
+cursor:pointer;
+}
+
+.stat{
+font-size:18px;
+margin-top:10px;
+color:#1b5e20;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌍 ЖАСЫЛ КОДЕРЛЕР ПЛАТФОРМАСЫ</h1>
+
+<div class="stat">
+Ұпай: <span id="score">0</span> | Деңгей: <span id="level">1</span>
+</div>
+
+<div class="menu">
+<button onclick="openGame('quiz')">🧠 Эко-викторина</button>
+<button onclick="openGame('sort')">♻️ Қалдық сұрыптау</button>
+<button onclick="openGame('decision')">🌱 Эко-симулятор</button>
+<button onclick="openGame('energy')">⚡ Энергия менеджері</button>
+<button onclick="openGame('challenge')">🏆 Эко-челлендж</button>
+</div>
+
+<!-- ВИКТОРИНА -->
+<div id="quiz" class="game">
+<h2>Эко білім викторинасы</h2>
+<p>Пластик қанша жылда ыдырайды?</p>
+<button onclick="correct()">450 жыл</button>
+<button onclick="wrong()">20 жыл</button>
+<button onclick="wrong()">5 жыл</button>
+</div>
+
+<!-- СҰРЫПТАУ -->
+<div id="sort" class="game">
+<h2>Қалдықтарды дұрыс таңда</h2>
+<div class="card" onclick="correct()">Пластик бөтелке</div>
+<div class="card" onclick="wrong()">Алма қалдығы</div>
+<div class="card" onclick="wrong()">Жапырақ</div>
+</div>
+
+<!-- СИМУЛЯТОР -->
+<div id="decision" class="game">
+<h2>Экологиялық шешім қабылдау</h2>
+<p>Мектепте су бөтелкесін қалай қолданасың?</p>
+<button onclick="correct()">Қайта қолданылатын бөтелке</button>
+<button onclick="wrong()">Бір рет қолданылатын пластик</button>
+</div>
+
+<!-- ЭНЕРГИЯ -->
+<div id="energy" class="game">
+<h2>Үй энергиясын басқар</h2>
+<p>Бөлмеден шыққанда не істейсің?</p>
+<button onclick="correct()">Жарықты сөндірем</button>
+<button onclick="wrong()">Қосулы қалдырам</button>
+</div>
+
+<!-- ЧЕЛЛЕНДЖ -->
+<div id="challenge" class="game">
+<h2>Эко миссия</h2>
+<p>Қай әрекет табиғатты қорғайды?</p>
+<button onclick="correct()">Қоқысты бөлек жинау</button>
+<button onclick="wrong()">Қоқысты жерге тастау</button>
+</div>
+
+<script>
+let score = 0;
+let level = 1;
+
+function openGame(id){
+document.querySelectorAll('.game').forEach(g=>g.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+function correct(){
+score += 10;
+update();
+alert("Дұрыс! +10 ұпай");
+}
+
+function wrong(){
+score -= 5;
+update();
+alert("Қате! -5 ұпай");
+}
+
+function update(){
+document.getElementById("score").innerText = score;
+level = Math.floor(score/50)+1;
+document.getElementById("level").innerText = level;
+localStorage.setItem("ecoScore",score);
+}
+
+window.onload = function(){
+let saved = localStorage.getItem("ecoScore");
+if(saved){score=parseInt(saved);update();}
+}
+</script>
+
+</body>
+</html>
